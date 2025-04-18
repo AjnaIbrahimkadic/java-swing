@@ -1,5 +1,7 @@
 package main.ui;
 
+import main.ui.zivotinje.ZivotinjeUI;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -22,7 +24,7 @@ public class IndexUI {
         mainFrame.setSize(800, 800);
         mainFrame.setLayout(new GridLayout(3, 1));
 
-        headerLabel = new JLabel("", SwingConstants.CENTER);
+        headerLabel = new JLabel("Izaberi kategoriju da nastavis", SwingConstants.CENTER);
         statusLabel = new JLabel("", SwingConstants.CENTER);
         statusLabel.setSize(350, 100);
 
@@ -61,7 +63,11 @@ public class IndexUI {
             EntryPoints entryPoint = EntryPoints.valueOf(command);
             mainFrame.dispose();
 
-            JFrame newFrame = new JFrame(entryPoint.getLabel());
+            JFrame newFrame = switch (entryPoint) {
+                case ZIVOTINJE -> new ZivotinjeUI();
+                case KAVEZI, RADNICI -> new JFrame(entryPoint.getLabel());
+            };
+
             newFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             newFrame.setSize(800, 800);
             newFrame.setVisible(true);

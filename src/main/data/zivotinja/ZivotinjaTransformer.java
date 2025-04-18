@@ -1,5 +1,6 @@
 package main.data.zivotinja;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -29,5 +30,17 @@ public class ZivotinjaTransformer {
         zivotinja.setIdVrste(rs.getLong(ID_VRSTE_COLUMN));
         zivotinja.setBrKav(rs.getLong(BR_KAV_COLUMN));
         return zivotinja;
+    }
+
+    public static void setParameters(PreparedStatement ps, Zivotinja zivotinja) throws SQLException {
+        ps.setString(1, zivotinja.getIme());
+        ps.setInt(2, zivotinja.getgRod());
+        ps.setInt(3, zivotinja.getgDol());
+        ps.setString(4, zivotinja.getPol());
+        ps.setFloat(5, zivotinja.getMasZiv());
+        ps.setLong(6, zivotinja.getBrKart());
+        ps.setDate(7, zivotinja.getDatVak());
+        ps.setLong(8, zivotinja.getIdVrste());
+        ps.setLong(9, zivotinja.getBrKav());
     }
 }
