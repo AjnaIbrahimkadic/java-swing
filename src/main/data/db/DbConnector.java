@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbConnector {
-    private static final String CONNECTION_URL = "jdbc:mysql://localhost:3306/zoo_db";
+    private static final String CONNECTION_URL = "jdbc:mysql://localhost:3306/Zooloski_vrt";
     private static final String USERNAME = "user";
     private static final String PASSWORD = "pass";
 
