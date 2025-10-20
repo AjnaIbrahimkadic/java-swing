@@ -1,6 +1,7 @@
 package main.data.zivotinja;
 
-import java.sql.Date;
+
+import java.util.Date;
 
 public class Zivotinja {
     private Long mbr;
@@ -13,6 +14,21 @@ public class Zivotinja {
     private Date datVak;
     private Long idVrste;
     private Long brKav;
+
+    public Zivotinja() {
+    }
+
+    public Zivotinja(String ime, Integer gRod, Integer gDol, String pol, Float masZiv, Long brKart, Date datVak, Long idVrste, Long brKav) {
+        this.ime = ime;
+        this.gRod = gRod;
+        this.gDol = gDol;
+        this.pol = pol;
+        this.masZiv = masZiv;
+        this.brKart = brKart;
+        this.datVak = datVak;
+        this.idVrste = idVrste;
+        this.brKav = brKav;
+    }
 
     public Long getMbr() {
         return mbr;

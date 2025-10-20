@@ -39,7 +39,7 @@ public class ZivotinjaTransformer {
         ps.setString(4, zivotinja.getPol());
         ps.setFloat(5, zivotinja.getMasZiv());
         ps.setLong(6, zivotinja.getBrKart());
-        ps.setDate(7, zivotinja.getDatVak());
+        ps.setDate(7, new java.sql.Date(zivotinja.getDatVak().getTime()));
         ps.setLong(8, zivotinja.getIdVrste());
         ps.setLong(9, zivotinja.getBrKav());
     }

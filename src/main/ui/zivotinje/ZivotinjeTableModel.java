@@ -1,36 +1,42 @@
 package main.ui.zivotinje;
 
 import main.data.zivotinja.Zivotinja;
+import main.data.zivotinja.ZivotinjaService;
 
+import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
+import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Vector;
 import java.util.function.Function;
 
-public class ZivotinjeTableModel implements TableModel {
-    private static final List<String> COLUMNS = List.of("Ime", "Godina dolaska", "Broj kaveza", "Tezina");
+public class ZivotinjeTableModel extends AbstractTableModel implements TableModelListener {
+    private static final List<String> COLUMNS = List.of("Ime", "Broj kaveza", "Tezina", "Godina dolaska", "Obrisi");
+
     private static final Map<String, Function<Zivotinja, Object>> DATA_GETTERS = Map.of(
             "Ime", Zivotinja::getIme,
             "Godina dolaska", Zivotinja::getgDol,
             "Broj kaveza", Zivotinja::getBrKav,
-            "Tezina", Zivotinja::getMasZiv
+            "Tezina", Zivotinja::getMasZiv,
+            "Obrisi", z -> "Obrisi"
     );
 
+    private final ZivotinjaService service;
     private List<Zivotinja> data;
 
-    public ZivotinjeTableModel(List<Zivotinja> data) {
-        this.data = data;
+    public ZivotinjeTableModel() {
+        this.service = ZivotinjaService.getInstance();
+        this.data = service.getAll();
+        this.addTableModelListener(this);
     }
 
-    public Vector<TableColumn> getTableColumns() {
-        Vector<TableColumn> tableColumns = new Vector<>();
+    public List<TableColumn> getTableColumns() {
+        List<TableColumn> tableColumns = new ArrayList<>();
         for (int i = 0; i < COLUMNS.size(); i++) {
             tableColumns.add(new TableColumn(i, 100));
         }
-
         return tableColumns;
     }
 
@@ -59,12 +65,16 @@ public class ZivotinjeTableModel implements TableModel {
             return Long.class;
         }
 
+        if (columnIndex == 4) {
+            return Object.class;
+        }
+
         return Float.class;
     }
 
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return false;
+        return columnIndex == 4 || columnIndex < 3;
     }
 
     @Override
@@ -76,15 +86,32 @@ public class ZivotinjeTableModel implements TableModel {
 
     @Override
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
+        if (columnIndex == 4) {
+            // Handle delete action
+            Zivotinja zivotinja = data.get(rowIndex);
+            service.delete(zivotinja.getMbr());
+            data = service.getAll();
+            // Notify table data changed
+            return;
+        }
+
+        Zivotinja zivotinja = data.get(rowIndex);
+        String columnName = COLUMNS.get(columnIndex);
+        switch (columnName) {
+            case "Ime" -> zivotinja.setIme((String) aValue);
+            case "Broj kaveza" -> zivotinja.setBrKav((Long) aValue);
+            case "Tezina" -> zivotinja.setMasZiv((Float) aValue);
+            case "Godina dolaska" -> zivotinja.setgDol((Integer) aValue);
+        }
+
+        fireTableCellUpdated(rowIndex, columnIndex);
     }
 
     @Override
-    public void addTableModelListener(TableModelListener l) {
+    public void tableChanged(TableModelEvent e) {
+        int row = e.getFirstRow();
 
-    }
-
-    @Override
-    public void removeTableModelListener(TableModelListener l) {
-
+        service.update(data.get(row));
+        data = service.getAll();
     }
 }

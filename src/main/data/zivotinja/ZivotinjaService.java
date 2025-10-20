@@ -6,11 +6,11 @@ import java.sql.PreparedStatement;
 import java.util.List;
 
 public class ZivotinjaService {
+    public static final ZivotinjaService INSTANCE = new ZivotinjaService();
     private static final String SELECT_ZIVOTINJA = "SELECT * FROM Zivotinja";
     private static final String INSERT_ZIVOTINJA = "INSERT INTO Zivotinja(imeZiv, gRod, gdol, pol, masZiv,brKart,datVak,idVrste,brKav) values (?, ?, ?, ?, ?, ?, ?, ?, ?);";
-    private static final String DELETE_ZIVOTINJA = "DELETE FROM Zivotinja where id=?";
-    private static final String UPDATE_ZIVOTINJA = "UPDATE Zivotinja SET ";
-    public static ZivotinjaService INSTANCE = new ZivotinjaService();
+    private static final String DELETE_ZIVOTINJA = "DELETE FROM Zivotinja where mbrZiv=?";
+    private static final String UPDATE_ZIVOTINJA = "UPDATE Zivotinja SET imeZiv=?, gRod=?, gdol=?, pol=?, masZiv=?, brKart=?, datVak=?, idVrste=?, brKav=? WHERE mbrZiv=?;";
 
     public static ZivotinjaService getInstance() {
         return INSTANCE;
@@ -22,5 +22,16 @@ public class ZivotinjaService {
 
     public Zivotinja create(Zivotinja zivotinja) {
         return DbService.getInstance().executeUpdate(INSERT_ZIVOTINJA, (PreparedStatement ps) -> ZivotinjaTransformer.setParameters(ps, zivotinja), ZivotinjaTransformer::transform);
+    }
+
+    public void delete(Long id) {
+        DbService.getInstance().executeUpdate(DELETE_ZIVOTINJA, (PreparedStatement ps) -> ps.setLong(1, id), null);
+    }
+
+    public void update(Zivotinja zivotinja) {
+        DbService.getInstance().executeUpdate(UPDATE_ZIVOTINJA, (PreparedStatement ps) -> {
+            ZivotinjaTransformer.setParameters(ps, zivotinja);
+            ps.setLong(10, zivotinja.getMbr());
+        }, ZivotinjaTransformer::transform);
     }
 }
