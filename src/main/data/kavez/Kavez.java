@@ -1,0 +1,49 @@
+package main.data.kavez;
+
+import java.util.Date;
+
+public class Kavez {
+private Integer brKav;
+private Long velKav;
+private String zasKav;
+private Integer brHranilica;
+private String stanKav;
+private Integer oznObl;
+
+    public Kavez() {
+    }
+
+    public Kavez(Integer brKav, Long velKav, String zasKav, Integer brHranilica, String stanKav, Integer oznObl) {
+        this.brKav=brKav;
+        this.velKav=velKav;
+        this.zasKav=zasKav;
+        this.brHranilica=brHranilica;
+        this.stanKav=stanKav;
+        this.oznObl=oznObl;
+    }
+
+    public Integer getBrKav(){return brKav;}
+
+    public void setBrKav(Integer brKav) {this.brKav = brKav;}
+
+    public Long getVelKav(){return velKav;}
+
+    public void setVelKav(Long velKav) {this.velKav=velKav;}
+
+    public String getZasKav(){ return zasKav;}
+
+    public void setZasKav(String zasKav) {this.zasKav = zasKav;}
+
+    public Integer getBrHranilica() {return brHranilica;}
+
+    public void setBrHranilica(Integer brHranilica) {this.brHranilica = brHranilica;}
+
+    public String getStanKav(){return stanKav;}
+
+    public void setStanKav(String stanKav) {this.stanKav = stanKav;}
+
+    public Integer getOznObl (){return oznObl;}
+
+    public void setOznObl(Integer oznObl) {this.oznObl = oznObl;}
+
+}
