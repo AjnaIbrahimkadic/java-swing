@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class RadniciTableModel extends AbstractTableModel implements TableModelListener {
+    // TODO: Dodati kolone radnika, tj. imena kolona, zadnja je uvijek brisanje i ostaje kao i ovdje
     private static final List<String> COLUMNS = List.of(
             "Velicina Radnika",
             "Zastita",
@@ -22,6 +23,7 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
             "Izbrisi"
     );
 
+    // TODO: Dodati odgovarajuce gettere za svaku kolonu
     private static final Map<String, Function<Radnik, Object>> DATA_GETTERS = Map.of(
             COLUMNS.getFirst(), Radnik::getDatRod,
             COLUMNS.get(1), Radnik::getGodZap,
@@ -69,6 +71,7 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
 
     @Override
     public Class<?> getColumnClass(int columnIndex) {
+        // TODO: Vratiti odgovarajuci tip podataka za svaku kolonu
         if (columnIndex == 0 || columnIndex == 2 || columnIndex == 3) {
             return Long.class;
         }
@@ -106,6 +109,7 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
         Radnik Radnik = data.get(rowIndex);
         String columnName = COLUMNS.get(columnIndex);
         switch (columnName) {
+            // TODO: Dodati odgovarajuce settere za svaku kolonu u zavisnosti od imena kolone - pratiti getter s pocetka
             case "Broj hranilica" -> Radnik.setImeUp((String) aValue);
             case "Staniste Radnika" -> Radnik.setPrezUp((String) aValue);
             case "Oznaka oblasti" -> Radnik.setZvanje((String) aValue);

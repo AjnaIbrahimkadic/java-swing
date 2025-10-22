@@ -48,6 +48,7 @@ public class RadniciUI extends JFrame {
         TableRowSorter<RadniciTableModel> sorter = new TableRowSorter<>(tableModel);
         table.setRowSorter(sorter);
 
+        // TODO: Dodati polja radnika - ime + odgovarajuci tip
         newEntryButton.addActionListener(e -> {
             JTextField velKav = new JTextField();
             JTextField zasKav = new JTextField();
@@ -78,6 +79,7 @@ public class RadniciUI extends JFrame {
                 String stanKavStr = stanKav.getText();
                 String oznOblStr = oznObl.getText();
 
+                // TODO: Napraviti constructor u Radnik koji prima sve parametre osim primary key jer se primary key generise na bazi
                 Radnik novi = new Radnik();
 
                 RadnikService.getInstance().create(novi);
