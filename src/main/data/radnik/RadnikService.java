@@ -5,6 +5,7 @@ import main.data.db.DbService;
 import java.sql.PreparedStatement;
 import java.util.List;
 
+// TODO: Prebrojati parametre i provjeriti indexe: index u setParameters i index u where uslovu su redom isti kao u INSERT_RADNIK/UPDATE_RADNIK query-u - izbrojati kolone i upitnike
 public class RadnikService {
     public static final RadnikService INSTANCE = new RadnikService();
     private static final String SELECT_RADNIK = "SELECT * FROM Radnik";

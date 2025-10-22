@@ -71,6 +71,7 @@ public class RadniciUI extends JFrame {
             int result = JOptionPane.showConfirmDialog(
                     this, panel, "Dodaj novog radnika", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
             );
+
             if (result == JOptionPane.OK_OPTION) {
                 // Parse and validate input, then add to service/model
                 Long velKavLong = Long.parseLong(velKav.getText());
