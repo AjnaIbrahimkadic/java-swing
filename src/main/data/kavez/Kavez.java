@@ -1,49 +1,79 @@
 package main.data.kavez;
 
-import java.util.Date;
-
 public class Kavez {
-private Integer brKav;
-private Long velKav;
-private String zasKav;
-private Integer brHranilica;
-private String stanKav;
-private Integer oznObl;
+    private Integer brKav;
+    private Long velKav;
+    private String zasKav;
+    private Integer brHranilica;
+    private String stanKav;
+    private String oznObl;
 
     public Kavez() {
     }
 
-    public Kavez(Integer brKav, Long velKav, String zasKav, Integer brHranilica, String stanKav, Integer oznObl) {
-        this.brKav=brKav;
-        this.velKav=velKav;
-        this.zasKav=zasKav;
-        this.brHranilica=brHranilica;
-        this.stanKav=stanKav;
-        this.oznObl=oznObl;
+    public Kavez(Long velKav, String zasKav, Integer brHranilica, String stanKav, String oznObl) {
+        this.velKav = velKav;
+        this.zasKav = zasKav;
+        this.brHranilica = brHranilica;
+        this.stanKav = stanKav;
+        this.oznObl = oznObl;
     }
 
-    public Integer getBrKav(){return brKav;}
+    public Kavez(Integer brKav, Long velKav, String zasKav, Integer brHranilica, String stanKav, String oznObl) {
+        this.brKav = brKav;
+        this.velKav = velKav;
+        this.zasKav = zasKav;
+        this.brHranilica = brHranilica;
+        this.stanKav = stanKav;
+        this.oznObl = oznObl;
+    }
 
-    public void setBrKav(Integer brKav) {this.brKav = brKav;}
+    public Integer getBrKav() {
+        return brKav;
+    }
 
-    public Long getVelKav(){return velKav;}
+    public void setBrKav(Integer brKav) {
+        this.brKav = brKav;
+    }
 
-    public void setVelKav(Long velKav) {this.velKav=velKav;}
+    public Long getVelKav() {
+        return velKav;
+    }
 
-    public String getZasKav(){ return zasKav;}
+    public void setVelKav(Long velKav) {
+        this.velKav = velKav;
+    }
 
-    public void setZasKav(String zasKav) {this.zasKav = zasKav;}
+    public String getZasKav() {
+        return zasKav;
+    }
 
-    public Integer getBrHranilica() {return brHranilica;}
+    public void setZasKav(String zasKav) {
+        this.zasKav = zasKav;
+    }
 
-    public void setBrHranilica(Integer brHranilica) {this.brHranilica = brHranilica;}
+    public Integer getBrHranilica() {
+        return brHranilica;
+    }
 
-    public String getStanKav(){return stanKav;}
+    public void setBrHranilica(Integer brHranilica) {
+        this.brHranilica = brHranilica;
+    }
 
-    public void setStanKav(String stanKav) {this.stanKav = stanKav;}
+    public String getStanKav() {
+        return stanKav;
+    }
 
-    public Integer getOznObl (){return oznObl;}
+    public void setStanKav(String stanKav) {
+        this.stanKav = stanKav;
+    }
 
-    public void setOznObl(Integer oznObl) {this.oznObl = oznObl;}
+    public String getOznObl() {
+        return oznObl;
+    }
+
+    public void setOznObl(String oznObl) {
+        this.oznObl = oznObl;
+    }
 
 }

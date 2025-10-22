@@ -1,7 +1,5 @@
 package main.data.kavez;
 
-import main.data.zivotinja.Zivotinja;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -21,19 +19,16 @@ public class KavezTransformer {
         kavez.setZasKav(rs.getString(ZAS_COLUMN));
         kavez.setBrHranilica(rs.getInt(HRANILICA_COLUMN));
         kavez.setStanKav(rs.getString(STAN_COLUMN));
-        kavez.setOznObl(rs.getInt(OZN_COLUMN));
+        kavez.setOznObl(rs.getString(OZN_COLUMN));
 
         return kavez;
     }
 
     public static void setParameters(PreparedStatement ps, Kavez kavez) throws SQLException {
-        ps.setInt(1, kavez.getBrKav());
-        ps.setLong(2, kavez.getVelKav());
-        ps.setString(4, kavez.getZasKav());
-        ps.setInt(5, kavez.getBrHranilica());
-        ps.setString(6, kavez.getStanKav());
-        ps.setInt(8, kavez.getOznObl());
-
+        ps.setLong(1, kavez.getVelKav());
+        ps.setString(2, kavez.getZasKav());
+        ps.setInt(3, kavez.getBrHranilica());
+        ps.setString(4, kavez.getStanKav());
+        ps.setString(5, kavez.getOznObl());
     }
-
 }

@@ -9,6 +9,7 @@ import main.ui.components.DeleteButtonRenderer;
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableColumnModel;
+import javax.swing.table.TableRowSorter;
 import javax.swing.text.DateFormatter;
 import java.awt.*;
 import java.text.SimpleDateFormat;
@@ -42,8 +43,12 @@ public class ZivotinjeUI extends JFrame {
 
 
         JTable table = new JTable(tableModel, columnModel);
-        table.getColumnModel().getColumn(4).setCellRenderer(new DeleteButtonRenderer());
-        table.getColumnModel().getColumn(4).setCellEditor(new DeleteButtonEditor(table));
+        int lastIndex = tableModel.getColumnCount() - 1;
+        table.getColumnModel().getColumn(lastIndex).setCellRenderer(new DeleteButtonRenderer());
+        table.getColumnModel().getColumn(lastIndex).setCellEditor(new DeleteButtonEditor(table));
+
+        TableRowSorter<ZivotinjeTableModel> sorter = new TableRowSorter<>(tableModel);
+        table.setRowSorter(sorter);
 
         newEntryButton.addActionListener(e -> {
             JTextField imeField = new JTextField();

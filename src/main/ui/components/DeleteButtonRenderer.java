@@ -6,7 +6,7 @@ import java.awt.*;
 
 public class DeleteButtonRenderer extends JButton implements TableCellRenderer {
     public DeleteButtonRenderer() {
-        setText("Delete");
+        setText("Izbriši");
         setFocusPainted(false);
     }
 

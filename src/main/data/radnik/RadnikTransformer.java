@@ -1,7 +1,6 @@
 package main.data.radnik;
 
 
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -32,6 +31,7 @@ public class RadnikTransformer {
         return radnik;
 
     }
+
     public static void setParameters(PreparedStatement ps, Radnik radnik) throws SQLException {
         ps.setLong(1, radnik.getJmbg());
         ps.setString(2, radnik.getImeUp());

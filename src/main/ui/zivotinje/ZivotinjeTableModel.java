@@ -13,14 +13,14 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class ZivotinjeTableModel extends AbstractTableModel implements TableModelListener {
-    private static final List<String> COLUMNS = List.of("Ime", "Broj kaveza", "Tezina", "Godina dolaska", "Obrisi");
+    private static final List<String> COLUMNS = List.of("Ime", "Broj kaveza", "Tezina", "Godina dolaska", "Izbrisi");
 
     private static final Map<String, Function<Zivotinja, Object>> DATA_GETTERS = Map.of(
             "Ime", Zivotinja::getIme,
             "Godina dolaska", Zivotinja::getgDol,
             "Broj kaveza", Zivotinja::getBrKav,
             "Tezina", Zivotinja::getMasZiv,
-            "Obrisi", z -> "Obrisi"
+            "Izbrisi", z -> "Izbrisi"
     );
 
     private final ZivotinjaService service;
@@ -35,7 +35,11 @@ public class ZivotinjeTableModel extends AbstractTableModel implements TableMode
     public List<TableColumn> getTableColumns() {
         List<TableColumn> tableColumns = new ArrayList<>();
         for (int i = 0; i < COLUMNS.size(); i++) {
-            tableColumns.add(new TableColumn(i, 100));
+            var column = new TableColumn(i, 100);
+            column.setHeaderValue(COLUMNS.get(i));
+            column.setResizable(true);
+
+            tableColumns.add(column);
         }
         return tableColumns;
     }

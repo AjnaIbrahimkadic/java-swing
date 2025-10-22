@@ -1,7 +1,6 @@
 package main.data.radnik;
+
 import main.data.db.DbService;
-
-
 
 import java.sql.PreparedStatement;
 import java.util.List;

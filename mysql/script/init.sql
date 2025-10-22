@@ -81,11 +81,11 @@ CREATE TABLE Izvedba
     PRIMARY KEY (idPred, oznProst, idIzvedbe)
 );
 
-DROP TABLE IF EXISTS Uposlenik;
-CREATE TABLE Uposlenik
+DROP TABLE IF EXISTS Radnik;
+CREATE TABLE Radnik
 (
     mbrUp    bigint primary key auto_increment,
-    jbmg     bigint,
+    jmbg     bigint,
     imeUp    varchar(50),
     prezUp   varchar(50),
     datRod   date,
@@ -143,9 +143,9 @@ ALTER TABLE Kavez
 ALTER TABLE ProstorPredstave
     ADD FOREIGN KEY (oznObl) REFERENCES Oblast (oznObl);
 
-ALTER TABLE Uposlenik
+ALTER TABLE Radnik
     ADD FOREIGN KEY (postBr) REFERENCES Mjesto (postBr);
-ALTER TABLE Uposlenik
+ALTER TABLE Radnik
     ADD FOREIGN KEY (sifRadMj) REFERENCES RadnoMjesto (sifRadMj);
 
 
@@ -269,25 +269,25 @@ VALUES (24, 35, 'stepa', 'o4');
 INSERT INTO ProstorPredstave (oznProst, velProst, stanProst, oznObl)
 VALUES (25, 40, 'suma', 'o2');
 
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11111, '2.80598E+12', 'Nikola', 'Bilič', '1975-05-28', 2013, 'veterinar', 71000, 111);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11112, '1.20298E+12', 'Marija', 'Milič', '1980-02-12', 2019, 'veterinar', 75000, 112);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11113, '3.0012E+13', 'Emir', 'Halilović', '1985-01-30', 2015, 'električar', 72000, 113);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11114, '2.50699E+12', 'Amina', 'Bajrič', '1990-06-25', 2016, 'vodič', 74250, 114);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11115, '2.50199E+12', 'Anto', 'Kovač', '1991-01-25', 2017, 'biolog', 71000, 114);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11116, '6.062E+12', 'Aida', 'Ibišević', '1995-06-06', 2019, 'veterinar', 75000, 111);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11117, '3.00498E+12', 'Ana', 'Pranjič', '1976-04-30', 2008, 'dreser', 71000, 111);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11118, '3.03198E+12', 'Ahmed', 'Bošnjak', '1983-03-03', 2007, 'medicinar', 75000, 111);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11119, '5.052E+13', 'Merima', 'Terzić', '1995-05-05', 2019, 'veterinar', 72000, 114);
-INSERT INTO Uposlenik (mbrUp, jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
+INSERT INTO Radnik (mbrUp, jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj)
 VALUES (11120, '1.90499E+12', 'Tarik', 'Kovač', '1989-04-19', 2016, 'dreser', 71000, 112);
 
 INSERT INTO Hrani (mbrUp, idVrste, vrijemeHran)

@@ -1,5 +1,7 @@
 package main.ui;
 
+import main.ui.kavez.KavezUI;
+import main.ui.radnici.RadniciUI;
 import main.ui.zivotinje.ZivotinjeUI;
 
 import javax.swing.*;
@@ -65,7 +67,8 @@ public class IndexUI {
 
             JFrame newFrame = switch (entryPoint) {
                 case ZIVOTINJE -> new ZivotinjeUI();
-                case KAVEZI, RADNICI -> new JFrame(entryPoint.getLabel());
+                case KAVEZI -> new KavezUI();
+                case RADNICI -> new RadniciUI();
             };
 
             newFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
