@@ -1,13 +1,12 @@
 package main.ui.kavez;
 
 import main.data.kavez.Kavez;
-import main.data.kavez.KavezService;
 import main.ui.EntryPoints;
-import main.ui.components.DeleteButtonEditor;
-import main.ui.components.DeleteButtonRenderer;
+import main.ui.components.deletebutton.DeleteButtonEditor;
+import main.ui.components.deletebutton.DeleteButtonRenderer;
+import main.ui.components.oblastcombo.OblastComboBox;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.TableRowSorter;
 import java.awt.*;
@@ -38,8 +37,10 @@ public class KavezUI extends JFrame {
         DefaultTableColumnModel columnModel = new DefaultTableColumnModel();
         tableModel.getTableColumns().forEach(columnModel::addColumn);
 
-
         JTable table = new JTable(tableModel, columnModel);
+
+        // Set up custom cell editors (including oblast dropdown)
+        tableModel.setupTableColumns(table);
 
         int lastIndex = tableModel.getColumnCount() - 1;
         table.getColumnModel().getColumn(lastIndex).setCellRenderer(new DeleteButtonRenderer());
@@ -53,7 +54,7 @@ public class KavezUI extends JFrame {
             JTextField zasKav = new JTextField();
             JTextField brHranilica = new JTextField();
             JTextField stanKav = new JTextField();
-            JTextField oznObl = new JTextField();
+            OblastComboBox oznObl = new OblastComboBox(); // Use combo box instead of text field
 
             JPanel panel = new JPanel(new GridLayout(0, 2));
             panel.add(new JLabel("Velicina kaveza: "));
@@ -64,7 +65,7 @@ public class KavezUI extends JFrame {
             panel.add(brHranilica);
             panel.add(new JLabel("Stan kav: "));
             panel.add(stanKav);
-            panel.add(new JLabel("Ozn Obl:"));
+            panel.add(new JLabel("Oblast:"));
             panel.add(oznObl);
 
             int result = JOptionPane.showConfirmDialog(
@@ -76,12 +77,11 @@ public class KavezUI extends JFrame {
                 String zasKavStr = zasKav.getText();
                 Integer brHranilicaInt = Integer.parseInt(brHranilica.getText());
                 String stanKavStr = stanKav.getText();
-                String oznOblStr = oznObl.getText();
+                String oznOblStr = oznObl.getSelectedOznObl(); // Get selected oblast code
 
                 Kavez novi = new Kavez(velKavLong, zasKavStr, brHranilicaInt, stanKavStr, oznOblStr);
 
-                KavezService.getInstance().create(novi);
-                ((AbstractTableModel) table.getModel()).fireTableDataChanged();
+                tableModel.addRow(novi);
             }
         });
 

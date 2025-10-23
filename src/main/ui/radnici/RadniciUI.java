@@ -1,13 +1,11 @@
 package main.ui.radnici;
 
 import main.data.radnik.Radnik;
-import main.data.radnik.RadnikService;
 import main.ui.EntryPoints;
-import main.ui.components.DeleteButtonEditor;
-import main.ui.components.DeleteButtonRenderer;
+import main.ui.components.deletebutton.DeleteButtonEditor;
+import main.ui.components.deletebutton.DeleteButtonRenderer;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.TableRowSorter;
 import java.awt.*;
@@ -82,8 +80,7 @@ public class RadniciUI extends JFrame {
                 // DONE: Napraviti constructor u Radnik koji prima sve parametre osim primary key jer se primary key generise na bazi
                 Radnik novi = new Radnik();
 
-                RadnikService.getInstance().create(novi);
-                ((AbstractTableModel) table.getModel()).fireTableDataChanged();
+                tableModel.addRow(novi);
             }
         });
 

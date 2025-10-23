@@ -1,13 +1,14 @@
 package main.ui.zivotinje;
 
 import main.data.zivotinja.Zivotinja;
-import main.data.zivotinja.ZivotinjaService;
 import main.ui.EntryPoints;
-import main.ui.components.DeleteButtonEditor;
-import main.ui.components.DeleteButtonRenderer;
+import main.ui.components.deletebutton.DeleteButtonEditor;
+import main.ui.components.deletebutton.DeleteButtonRenderer;
+import main.ui.components.kavezcombo.KavezComboBox;
+import main.ui.components.polcombo.PolComboBox;
+import main.ui.components.vrstacombo.VrstaComboBox;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.TableRowSorter;
 import javax.swing.text.DateFormatter;
@@ -41,8 +42,11 @@ public class ZivotinjeUI extends JFrame {
         DefaultTableColumnModel columnModel = new DefaultTableColumnModel();
         tableModel.getTableColumns().forEach(columnModel::addColumn);
 
-
         JTable table = new JTable(tableModel, columnModel);
+
+        // Set up custom cell editors (including pol and vrsta dropdowns)
+        tableModel.setupTableColumns(table);
+
         int lastIndex = tableModel.getColumnCount() - 1;
         table.getColumnModel().getColumn(lastIndex).setCellRenderer(new DeleteButtonRenderer());
         table.getColumnModel().getColumn(lastIndex).setCellEditor(new DeleteButtonEditor(table));
@@ -55,7 +59,7 @@ public class ZivotinjeUI extends JFrame {
             JTextField godinaRodjenjaField = new JTextField();
             JTextField godinaDolaskaField = new JTextField();
 
-            JTextField polField = new JTextField();
+            PolComboBox polField = new PolComboBox(); // Use PolComboBox for gender
             JTextField masZivField = new JTextField();
             JTextField brKartField = new JTextField();
 
@@ -64,8 +68,8 @@ public class ZivotinjeUI extends JFrame {
             );
             datVakField.setValue(new Date());
 
-            JTextField vrstaField = new JTextField();
-            JTextField kavezField = new JTextField();
+            VrstaComboBox vrstaField = new VrstaComboBox(); // Use VrstaComboBox for species
+            KavezComboBox kavezField = new KavezComboBox(); // Use KavezComboBox for cage
 
             JPanel panel = new JPanel(new GridLayout(0, 2));
             panel.add(new JLabel("Ime:"));
@@ -95,20 +99,16 @@ public class ZivotinjeUI extends JFrame {
                 String ime = imeField.getText();
                 Integer godinaRodjenja = Integer.parseInt(godinaRodjenjaField.getText());
                 Integer godinaDolaska = Integer.parseInt(godinaDolaskaField.getText());
-                Long kavez = Long.parseLong(kavezField.getText());
-                String pol = polField.getText();
+                Integer kavez = kavezField.getSelectedBrKav(); // Get selected cage ID from combo box
+                String pol = polField.getSelectedPol(); // Get selected gender from combo box
                 Float masZiv = Float.parseFloat(masZivField.getText());
                 Long brKart = Long.parseLong(brKartField.getText());
                 Date datVak = (Date) datVakField.getValue();
-                Long vrsta = Long.parseLong(vrstaField.getText());
+                Long vrsta = vrstaField.getSelectedIdVrste(); // Get selected species ID from combo box
 
-                Zivotinja nova = new Zivotinja(
-                        ime, godinaRodjenja, godinaDolaska, pol, masZiv,
-                        brKart, datVak, vrsta, kavez
-                );
+                Zivotinja nova = new Zivotinja(ime, godinaRodjenja, godinaDolaska, pol, masZiv, brKart, datVak, vrsta, kavez);
 
-                ZivotinjaService.getInstance().create(nova);
-                ((AbstractTableModel) table.getModel()).fireTableDataChanged();
+                tableModel.addRow(nova);
             }
         });
 

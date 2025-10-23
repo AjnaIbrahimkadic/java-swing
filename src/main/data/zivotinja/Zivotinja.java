@@ -13,12 +13,12 @@ public class Zivotinja {
     private Long brKart;
     private Date datVak;
     private Long idVrste;
-    private Long brKav;
+    private Integer brKav;
 
     public Zivotinja() {
     }
 
-    public Zivotinja(String ime, Integer gRod, Integer gDol, String pol, Float masZiv, Long brKart, Date datVak, Long idVrste, Long brKav) {
+    public Zivotinja(String ime, Integer gRod, Integer gDol, String pol, Float masZiv, Long brKart, Date datVak, Long idVrste, Integer brKav) {
         this.ime = ime;
         this.gRod = gRod;
         this.gDol = gDol;
@@ -102,11 +102,11 @@ public class Zivotinja {
         this.idVrste = idVrste;
     }
 
-    public Long getBrKav() {
+    public Integer getBrKav() {
         return brKav;
     }
 
-    public void setBrKav(Long brKav) {
+    public void setBrKav(Integer brKav) {
         this.brKav = brKav;
     }
 }

@@ -28,7 +28,7 @@ public class ZivotinjaTransformer {
         zivotinja.setBrKart(rs.getLong(BR_KART_COLUMN));
         zivotinja.setDatVak(rs.getDate(DAT_VAK_COLUMN));
         zivotinja.setIdVrste(rs.getLong(ID_VRSTE_COLUMN));
-        zivotinja.setBrKav(rs.getLong(BR_KAV_COLUMN));
+        zivotinja.setBrKav(rs.getInt(BR_KAV_COLUMN));
         return zivotinja;
     }
 

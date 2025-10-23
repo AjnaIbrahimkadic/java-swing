@@ -1,4 +1,4 @@
-package main.ui.components;
+package main.ui.components.deletebutton;
 
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;

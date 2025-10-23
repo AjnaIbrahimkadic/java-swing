@@ -2,7 +2,10 @@ package main.ui.zivotinje;
 
 import main.data.zivotinja.Zivotinja;
 import main.data.zivotinja.ZivotinjaService;
+import main.ui.components.kavezcombo.KavezCellEditor;
+import main.ui.components.vrstacombo.VrstaCellEditor;
 
+import javax.swing.*;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
@@ -13,13 +16,20 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class ZivotinjeTableModel extends AbstractTableModel implements TableModelListener {
-    private static final List<String> COLUMNS = List.of("Ime", "Broj kaveza", "Tezina", "Godina dolaska", "Izbrisi");
+    private static final List<String> COLUMNS = List.of("Ime", "Pol",
+            "Godina dolaska",
+            "Broj kaveza",
+            "Tezina",
+            "Vrsta",
+            "Izbrisi");
 
     private static final Map<String, Function<Zivotinja, Object>> DATA_GETTERS = Map.of(
             "Ime", Zivotinja::getIme,
+            "Pol", Zivotinja::getPol,
             "Godina dolaska", Zivotinja::getgDol,
             "Broj kaveza", Zivotinja::getBrKav,
             "Tezina", Zivotinja::getMasZiv,
+            "Vrsta", Zivotinja::getIdVrste,
             "Izbrisi", z -> "Izbrisi"
     );
 
@@ -61,24 +71,19 @@ public class ZivotinjeTableModel extends AbstractTableModel implements TableMode
 
     @Override
     public Class<?> getColumnClass(int columnIndex) {
-        if (columnIndex == 0) {
-            return String.class;
-        }
-
-        if (columnIndex == 1 || columnIndex == 2) {
-            return Long.class;
-        }
-
-        if (columnIndex == 4) {
-            return Object.class;
-        }
-
-        return Float.class;
+        return switch (columnIndex) {
+            case 0, 1 -> String.class;     // Ime, Pol
+            case 2, 3 -> Integer.class; // Godina dolaska, Broj kaveza,
+            case 4 -> Float.class;         // Tezina
+            case 5 -> Long.class;          // Vrsta (ID vrste)
+            case 6 -> Object.class;        // Delete button
+            default -> Object.class;
+        };
     }
 
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return columnIndex == 4 || columnIndex < 3;
+        return true;
     }
 
     @Override
@@ -90,12 +95,12 @@ public class ZivotinjeTableModel extends AbstractTableModel implements TableMode
 
     @Override
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
-        if (columnIndex == 4) {
+        if (columnIndex == getColumnCount() - 1) {  // Updated delete column index
             // Handle delete action
             Zivotinja zivotinja = data.get(rowIndex);
             service.delete(zivotinja.getMbr());
             data = service.getAll();
-            // Notify table data changed
+            fireTableDataChanged();
             return;
         }
 
@@ -103,19 +108,77 @@ public class ZivotinjeTableModel extends AbstractTableModel implements TableMode
         String columnName = COLUMNS.get(columnIndex);
         switch (columnName) {
             case "Ime" -> zivotinja.setIme((String) aValue);
-            case "Broj kaveza" -> zivotinja.setBrKav((Long) aValue);
+            case "Pol" -> zivotinja.setPol((String) aValue);
+            case "Broj kaveza" -> zivotinja.setBrKav((Integer) aValue);
             case "Tezina" -> zivotinja.setMasZiv((Float) aValue);
             case "Godina dolaska" -> zivotinja.setgDol((Integer) aValue);
+            case "Vrsta" -> zivotinja.setIdVrste((Long) aValue);
         }
 
         fireTableCellUpdated(rowIndex, columnIndex);
     }
 
+    public void addRow(Zivotinja zivotinja) {
+        // Add to service first
+        service.create(zivotinja);
+
+        // Refresh data from service
+        data = service.getAll();
+
+        // Notify that a row was inserted
+        int newRowIndex = data.size() - 1;
+        fireTableRowsInserted(newRowIndex, newRowIndex);
+    }
+
+    public void setupTableColumns(JTable table) {
+        // Set up custom cell editor for pol column (index 1)
+        int polColumnIndex = 1; // "Pol" column
+        if (polColumnIndex < table.getColumnCount()) {
+            table.getColumnModel().getColumn(polColumnIndex)
+                    .setCellEditor(new main.ui.components.polcombo.PolCellEditor());
+        }
+
+        // Set up custom cell editor for kavez column (index 2)
+        int kavezColumnIndex = 3; // "Broj kaveza" column
+        if (kavezColumnIndex < table.getColumnCount()) {
+            table.getColumnModel().getColumn(kavezColumnIndex)
+                    .setCellEditor(new KavezCellEditor());
+        }
+
+        // Set up custom cell editor for vrsta column (index 5)
+        int vrstaColumnIndex = 5; // "Vrsta" column
+        if (vrstaColumnIndex < table.getColumnCount()) {
+            table.getColumnModel().getColumn(vrstaColumnIndex)
+                    .setCellEditor(new VrstaCellEditor());
+        }
+    }
+
     @Override
     public void tableChanged(TableModelEvent e) {
-        int row = e.getFirstRow();
+        int eventType = e.getType();
+        int firstRow = e.getFirstRow();
 
-        service.update(data.get(row));
-        data = service.getAll();
+        // Prevent infinite loops by temporarily removing this listener
+        this.removeTableModelListener(this);
+
+        try {
+            switch (eventType) {
+                case TableModelEvent.INSERT, TableModelEvent.DELETE -> data = service.getAll();
+                case TableModelEvent.UPDATE -> {
+                    int column = e.getColumn();
+                    // Skip update if it's the delete button column or if row is out of bounds
+                    if (column != getColumnCount() - 1 && firstRow >= 0 && firstRow < data.size()) {
+                        Zivotinja zivotinja = data.get(firstRow);
+                        service.update(zivotinja);
+                        // Refresh data to ensure consistency
+                        data = service.getAll();
+                    }
+                }
+                default -> System.out.println("Unknown table event type: " + eventType);
+            }
+        } finally {
+            // Re-add the listener
+            this.addTableModelListener(this);
+        }
     }
 }

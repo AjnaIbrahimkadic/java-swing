@@ -2,7 +2,9 @@ package main.ui.kavez;
 
 import main.data.kavez.Kavez;
 import main.data.kavez.KavezService;
+import main.ui.components.oblastcombo.OblastCellEditor;
 
+import javax.swing.*;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
@@ -52,6 +54,15 @@ public class KavezTableModel extends AbstractTableModel implements TableModelLis
         return tableColumns;
     }
 
+    public void setupTableColumns(JTable table) {
+        // Set up custom cell editor for oblast column (index 5)
+        int oblastColumnIndex = 5; // "Oblast" column
+        if (oblastColumnIndex < table.getColumnCount()) {
+            table.getColumnModel().getColumn(oblastColumnIndex)
+                    .setCellEditor(new OblastCellEditor());
+        }
+    }
+
     @Override
     public int getRowCount() {
         return data.size();
@@ -69,20 +80,18 @@ public class KavezTableModel extends AbstractTableModel implements TableModelLis
 
     @Override
     public Class<?> getColumnClass(int columnIndex) {
-        if (columnIndex == 0 || columnIndex == 2 || columnIndex == 3) {
-            return Long.class;
-        }
-
-        if (columnIndex == getColumnCount() - 1) {
-            return Object.class;
-        }
-
-        return String.class;
+        return switch (columnIndex) {
+            case 0 -> Long.class;    // Broj kaveza
+            case 1, 3 -> Integer.class; // Veličina, Br. hranilica
+            case 2, 4, 5 -> String.class; // Zaštita, Stanište, Oblast
+            case 6 -> Object.class;  // Delete button
+            default -> Object.class;
+        };
     }
 
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return columnIndex < COLUMNS.size() - 1;
+        return true;
     }
 
     @Override
@@ -96,31 +105,60 @@ public class KavezTableModel extends AbstractTableModel implements TableModelLis
     public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
         if (columnIndex == getColumnCount() - 1) {
             // Handle delete action
-            Kavez Kavez = data.get(rowIndex);
-            service.delete(Kavez.getBrKav());
-            data = service.getAll();
-            // Notify table data changed
+            Kavez kavez = data.get(rowIndex);
+            service.delete(kavez.getBrKav());
+            fireTableRowsDeleted(rowIndex, rowIndex);
             return;
         }
 
-        Kavez Kavez = data.get(rowIndex);
+        Kavez kavez = data.get(rowIndex);
         String columnName = COLUMNS.get(columnIndex);
         switch (columnName) {
-            case "Velicina kaveza" -> Kavez.setVelKav((Long) aValue);
-            case "Zastita" -> Kavez.setZasKav((String) aValue);
-            case "Broj hranilica" -> Kavez.setBrHranilica((Integer) aValue);
-            case "Staniste kaveza" -> Kavez.setStanKav((String) aValue);
-            case "Oznaka oblasti" -> Kavez.setOznObl((String) aValue);
+            case "Velicina kaveza" -> kavez.setVelKav((Long) aValue);
+            case "Zastita" -> kavez.setZasKav((String) aValue);
+            case "Broj hranilica" -> kavez.setBrHranilica((Integer) aValue);
+            case "Staniste kaveza" -> kavez.setStanKav((String) aValue);
+            case "Oznaka oblasti" -> kavez.setOznObl((String) aValue);
         }
 
         fireTableCellUpdated(rowIndex, columnIndex);
     }
 
+    public void addRow(Kavez kavez) {
+        // Add to service first
+        service.create(kavez);
+
+        // Notify that a row was inserted
+        int newRowIndex = data.size() - 1;
+        fireTableRowsInserted(newRowIndex, newRowIndex);
+    }
+
     @Override
     public void tableChanged(TableModelEvent e) {
-        int row = e.getFirstRow();
+        int eventType = e.getType();
+        int firstRow = e.getFirstRow();
 
-        service.update(data.get(row));
-        data = service.getAll();
+        // Prevent infinite loops by temporarily removing this listener
+        this.removeTableModelListener(this);
+
+        try {
+            switch (eventType) {
+                case TableModelEvent.INSERT, TableModelEvent.DELETE -> data = service.getAll();
+                case TableModelEvent.UPDATE -> {
+                    int column = e.getColumn();
+                    // Skip update if it's the delete button column or if row is out of bounds
+                    if (column != getColumnCount() - 1 && firstRow >= 0 && firstRow < data.size()) {
+                        Kavez kavez = data.get(firstRow);
+                        service.update(kavez);
+                        // Refresh data to ensure consistency
+                        data = service.getAll();
+                    }
+                }
+                default -> System.out.println("Unknown table event type: " + eventType);
+            }
+        } finally {
+            // Re-add the listener
+            this.addTableModelListener(this);
+        }
     }
 }

@@ -17,7 +17,7 @@ public class Radnik {
     public Radnik() {
     }
 
-    public Radnik( Long jmbg, String imeUp, String prezUp, Date datRod, Integer godZap, String zvanje, Long postBr, Integer sifRadMj) {
+    public Radnik(Long jmbg, String imeUp, String prezUp, Date datRod, Integer godZap, String zvanje, Long postBr, Integer sifRadMj) {
         this.jmbg = jmbg;
         this.imeUp = imeUp;
         this.prezUp = prezUp;

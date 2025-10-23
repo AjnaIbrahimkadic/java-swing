@@ -76,4 +76,8 @@ public class Kavez {
         this.oznObl = oznObl;
     }
 
+    @Override
+    public String toString() {
+        return oznObl + " - " + zasKav + " - " + stanKav + " (" + velKav + " m²)";
+    }
 }
