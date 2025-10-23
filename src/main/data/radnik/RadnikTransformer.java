@@ -36,10 +36,10 @@ public class RadnikTransformer {
         ps.setLong(1, radnik.getJmbg());
         ps.setString(2, radnik.getImeUp());
         ps.setString(3, radnik.getPrezUp());
-        ps.setDate(7, new java.sql.Date(radnik.getDatRod().getTime()));
+        ps.setDate(4, new java.sql.Date(radnik.getDatRod().getTime()));
         ps.setInt(5, radnik.getGodZap());
         ps.setString(6, radnik.getZvanje());
-        ps.setLong(8, radnik.getPostBr());
-        ps.setInt(9, radnik.getSifRadMj());
+        ps.setLong(7, radnik.getPostBr());
+        ps.setInt(8, radnik.getSifRadMj());
     }
 }

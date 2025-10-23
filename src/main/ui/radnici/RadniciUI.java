@@ -50,23 +50,22 @@ public class RadniciUI extends JFrame {
 
         // TODO: Dodati polja radnika - ime + odgovarajuci tip
         newEntryButton.addActionListener(e -> {
-            JTextField velKav = new JTextField();
-            JTextField zasKav = new JTextField();
-            JTextField brHranilica = new JTextField();
-            JTextField stanKav = new JTextField();
-            JTextField oznObl = new JTextField();
+            JTextField imeUpField = new JTextField();
+            JTextField prezUpField = new JTextField();
+            JTextField godZapField = new JTextField();
+            JTextField zvanjeField = new JTextField();
+
 
             JPanel panel = new JPanel(new GridLayout(0, 2));
-            panel.add(new JLabel("Velicina Radnika: "));
-            panel.add(velKav);
-            panel.add(new JLabel("Zas kav: "));
-            panel.add(zasKav);
-            panel.add(new JLabel("Broj hranilica: "));
-            panel.add(brHranilica);
-            panel.add(new JLabel("Stan kav: "));
-            panel.add(stanKav);
-            panel.add(new JLabel("Ozn Obl:"));
-            panel.add(oznObl);
+            panel.add(new JLabel("Ime radnika: "));
+            panel.add(imeUpField);
+            panel.add(new JLabel("Prezime radnika: "));
+            panel.add(prezUpField);
+            panel.add(new JLabel("Godina zaposlenja radnika: "));
+            panel.add(godZapField);
+            panel.add(new JLabel("Zvanje "));
+            panel.add(zvanjeField);
+
 
             int result = JOptionPane.showConfirmDialog(
                     this, panel, "Dodaj novog radnika", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
@@ -74,13 +73,13 @@ public class RadniciUI extends JFrame {
 
             if (result == JOptionPane.OK_OPTION) {
                 // Parse and validate input, then add to service/model
-                Long velKavLong = Long.parseLong(velKav.getText());
-                String zasKavStr = zasKav.getText();
-                Integer brHranilicaInt = Integer.parseInt(brHranilica.getText());
-                String stanKavStr = stanKav.getText();
-                String oznOblStr = oznObl.getText();
+                String ime = imeUpField.getText();
+                String prezime = prezUpField.getText();
+                Integer godinaZap = Integer.parseInt(godZapField.getText());
+                String zvanje = zvanjeField.getText();
 
-                // TODO: Napraviti constructor u Radnik koji prima sve parametre osim primary key jer se primary key generise na bazi
+
+                // DONE: Napraviti constructor u Radnik koji prima sve parametre osim primary key jer se primary key generise na bazi
                 Radnik novi = new Radnik();
 
                 RadnikService.getInstance().create(novi);

@@ -3,6 +3,7 @@ package main.ui.radnici;
 import main.data.radnik.Radnik;
 import main.data.radnik.RadnikService;
 
+
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.AbstractTableModel;
@@ -12,24 +13,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-public class RadniciTableModel extends AbstractTableModel implements TableModelListener {
-    // TODO: Dodati kolone radnika, tj. imena kolona, zadnja je uvijek brisanje i ostaje kao i ovdje
-    private static final List<String> COLUMNS = List.of(
-            "Velicina Radnika",
-            "Zastita",
-            "Broj hranilica",
-            "Staniste Radnika",
-            "Oznaka oblasti",
-            "Izbrisi"
-    );
 
-    // TODO: Dodati odgovarajuce gettere za svaku kolonu
+
+public class RadniciTableModel extends AbstractTableModel implements TableModelListener {
+
+    private static final List<String> COLUMNS = List.of("Ime", "Prezime", "Godina zaposlenja", "Zvanje", "Izbrisi");
+    // DONE: Dodati kolone radnika, tj. imena kolona, zadnja je uvijek brisanje i ostaje kao i ovdje
+
+
+
+    // DONE: Dodati odgovarajuce gettere za svaku kolonu
     private static final Map<String, Function<Radnik, Object>> DATA_GETTERS = Map.of(
-            COLUMNS.getFirst(), Radnik::getDatRod,
-            COLUMNS.get(1), Radnik::getGodZap,
-            COLUMNS.get(2), Radnik::getMbrUp,
-            COLUMNS.get(3), Radnik::getPrezUp,
-            COLUMNS.get(4), Radnik::getImeUp,
+
+            COLUMNS.getFirst(), Radnik::getImeUp,
+           // COLUMNS.get(1), Radnik::getImeUp,
+            COLUMNS.get(1), Radnik::getPrezUp,
+            COLUMNS.get(2), Radnik::getGodZap,
+            COLUMNS.get(3), Radnik::getZvanje,
             "Izbrisi", z -> "Izbrisi"
     );
 
@@ -72,8 +72,8 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
     @Override
     public Class<?> getColumnClass(int columnIndex) {
         // TODO: Vratiti odgovarajuci tip podataka za svaku kolonu
-        if (columnIndex == 0 || columnIndex == 2 || columnIndex == 3) {
-            return Long.class;
+        if (columnIndex == 2) {
+            return Integer.class;
         }
 
         if (columnIndex == getColumnCount() - 1) {
@@ -110,9 +110,10 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
         String columnName = COLUMNS.get(columnIndex);
         switch (columnName) {
             // TODO: Dodati odgovarajuce settere za svaku kolonu u zavisnosti od imena kolone - pratiti getter s pocetka
-            case "Broj hranilica" -> Radnik.setImeUp((String) aValue);
-            case "Staniste Radnika" -> Radnik.setPrezUp((String) aValue);
-            case "Oznaka oblasti" -> Radnik.setZvanje((String) aValue);
+            case "Ime" -> Radnik.setImeUp((String) aValue);
+            case "Prezime" -> Radnik.setPrezUp((String) aValue);
+            case "Godina zaposlenja"-> Radnik.setGodZap((Integer) aValue);
+            case "Zvanje" -> Radnik.setZvanje((String) aValue);
         }
 
         fireTableCellUpdated(rowIndex, columnIndex);
