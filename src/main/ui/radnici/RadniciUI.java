@@ -217,7 +217,7 @@ public class RadniciUI extends JFrame {
 
         saveButton.addActionListener(e -> {
             try {
-                // Parse and validate input
+                // TODO: izbrisat mbr jer je primary, poslati ostale u konstruktoru
                 Long mbrUp = Long.parseLong(mbrUpField.getText());
                 String jbmg = jbmgField.getText();
                 String imeUp = imeUpField.getText();

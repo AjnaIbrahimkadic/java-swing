@@ -79,7 +79,7 @@ public class ZivotinjeUI extends JFrame {
         statsPanel.setOpaque(false);
         statsPanel.setBorder(BorderFactory.createEmptyBorder(UITheme.SMALL_PADDING, 0, 0, 0));
 
-        // You can add statistics here later
+        // TODO: Add statistics
         JLabel statsLabel = new JLabel("Sveukupno životinja u sistemu");
         statsLabel.setFont(UITheme.SMALL_FONT);
         statsLabel.setForeground(Color.WHITE.darker());
