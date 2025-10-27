@@ -3,6 +3,9 @@ package main.data.zivotinja;
 
 import java.util.Date;
 
+/**
+ * Klasa koja predstavlja entitet Zivotinja u sistemu.
+ */
 public class Zivotinja {
     private Long mbr;
     private String ime;

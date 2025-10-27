@@ -4,6 +4,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Klasa za uspostavljanje konekcije sa bazom podataka.
+ */
 public class DbConnector {
     private static final String CONNECTION_URL = "jdbc:mysql://localhost:3306/Zooloski_vrt";
     private static final String USERNAME = "user";

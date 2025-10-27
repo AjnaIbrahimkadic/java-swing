@@ -4,6 +4,9 @@ import main.data.db.DbService;
 
 import java.util.List;
 
+/**
+ * Servisna klasa za upravljanje vrstama u bazi podataka. Sadrzi sve potrebne query-e za CRUD operacije ili u ovome slucaju samo za citanje.
+ */
 public class VrstaService {
     private static final String SELECT_VRSTA = "SELECT * FROM Vrsta";
     private static VrstaService instance = new VrstaService();

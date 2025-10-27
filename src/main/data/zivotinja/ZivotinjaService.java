@@ -5,8 +5,12 @@ import main.data.db.DbService;
 import java.sql.PreparedStatement;
 import java.util.List;
 
+/**
+ * Servisna klasa za upravljanje zivotinjama u bazi podataka. Sadrzi sve potrebne query-e za CRUD operacije.
+ */
 public class ZivotinjaService {
     public static final ZivotinjaService INSTANCE = new ZivotinjaService();
+    private static final String COUNT_ZIVOTINJA = "SELECT COUNT(*) AS broj FROM Zivotinja";
     private static final String SELECT_ZIVOTINJA = "SELECT * FROM Zivotinja";
     private static final String INSERT_ZIVOTINJA = "INSERT INTO Zivotinja(imeZiv, gRod, gdol, pol, masZiv,brKart,datVak,idVrste,brKav) values (?, ?, ?, ?, ?, ?, ?, ?, ?);";
     private static final String DELETE_ZIVOTINJA = "DELETE FROM Zivotinja where mbrZiv=?";
@@ -33,5 +37,13 @@ public class ZivotinjaService {
             ZivotinjaTransformer.setParameters(ps, zivotinja);
             ps.setLong(10, zivotinja.getMbr());
         }, ZivotinjaTransformer::transform);
+    }
+
+    public int countZivotinja() {
+        List<Integer> results = DbService.getInstance().getResults(COUNT_ZIVOTINJA,
+                ps -> {
+                },
+                rs -> rs.getInt("broj"));
+        return results.isEmpty() ? 0 : results.getFirst();
     }
 }

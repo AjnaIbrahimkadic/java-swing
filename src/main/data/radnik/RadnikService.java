@@ -5,7 +5,10 @@ import main.data.db.DbService;
 import java.sql.PreparedStatement;
 import java.util.List;
 
-// DONE: Prebrojati parametre i provjeriti indexe: index u setParameters i index u where uslovu su redom isti kao u INSERT_RADNIK/UPDATE_RADNIK query-u - izbrojati kolone i upitnike
+/**
+ * Servisna klasa za upravljanje radnicima u bazi podataka.
+ * Sadrzi sve potrebne query-e za CRUD operacije.
+ */
 public class RadnikService {
     public static final RadnikService INSTANCE = new RadnikService();
     private static final String SELECT_RADNIK = "SELECT * FROM Radnik";

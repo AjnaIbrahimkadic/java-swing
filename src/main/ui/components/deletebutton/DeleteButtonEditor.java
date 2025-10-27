@@ -4,6 +4,9 @@ import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
 import java.awt.*;
 
+/**
+ * Cell editor za JTable koji prikazuje dugme za brisanje.
+ */
 public class DeleteButtonEditor extends DefaultCellEditor {
     private JButton button;
     private int row;

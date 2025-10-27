@@ -3,6 +3,9 @@ package main.data.vrsta;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Klasa za transformaciju podataka iz ResultSet-a u Vrsta objekat.
+ */
 public class VrstaTransformer {
 
     public static Vrsta transform(ResultSet rs) throws SQLException {

@@ -7,6 +7,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Servisna klasa za upravljanje bazom podataka.
+ * Sadrzi metode za izvrsavanje upita i dobijanje rezultata.
+ */
 public class DbService {
 
     public static DbService INSTANCE;
@@ -43,6 +47,35 @@ public class DbService {
             c.close();
 
             return result;
+        } catch (SQLException e) {
+            System.err.println("SQL Error: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+    public <T> List<T> getResults(String query, ParameterSetter setter, ResultMapper<T> mapper) {
+        try {
+            Connection c = dbConnector.connect();
+
+            // Create a statement
+            PreparedStatement st = c.prepareStatement(query);
+            setter.setParameters(st);
+
+            // Execute the query
+            ResultSet rs = st.executeQuery();
+
+            List<T> list = new ArrayList<>();
+
+            while (rs.next()) {
+                list.add(mapper.map(rs));
+            }
+
+            // Close the connection
+            rs.close();
+            st.close();
+            c.close();
+
+            return list;
         } catch (SQLException e) {
             System.err.println("SQL Error: " + e.getMessage());
             throw new RuntimeException(e);

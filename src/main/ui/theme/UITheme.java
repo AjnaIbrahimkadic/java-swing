@@ -3,6 +3,9 @@ package main.ui.theme;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Klasa sadrzi sve stilove i teme za UI komponente. To ukljucuje boje, fontove i dimenzije.
+ */
 public class UITheme {
     // Color palette
     public static final Color PRIMARY_COLOR = new Color(41, 128, 185);      // Blue

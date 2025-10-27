@@ -6,6 +6,9 @@ import main.data.vrsta.VrstaService;
 import javax.swing.*;
 import java.util.List;
 
+/**
+ * ComboBox komponenta za izbor vrste iz baze podataka.
+ */
 public class VrstaComboBox extends JComboBox<Vrsta> {
     private final VrstaService vrstaService;
 

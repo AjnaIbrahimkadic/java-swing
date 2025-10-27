@@ -1,6 +1,7 @@
 package main.ui.zivotinje;
 
 import main.data.zivotinja.Zivotinja;
+import main.data.zivotinja.ZivotinjaService;
 import main.ui.EntryPoints;
 import main.ui.components.deletebutton.DeleteButtonEditor;
 import main.ui.components.deletebutton.DeleteButtonRenderer;
@@ -18,6 +19,10 @@ import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * Glavna UI klasa za upravljanje životinjama u sistemu. Omogucava pregled, dodavanje i brisanje životinja.
+ * UI sadrzi tabelu sa svim životinjama, dugme za dodavanje novih životinja i statistiku o ukupnom broju životinja.
+ */
 public class ZivotinjeUI extends JFrame {
 
     public ZivotinjeUI() throws HeadlessException {
@@ -79,8 +84,7 @@ public class ZivotinjeUI extends JFrame {
         statsPanel.setOpaque(false);
         statsPanel.setBorder(BorderFactory.createEmptyBorder(UITheme.SMALL_PADDING, 0, 0, 0));
 
-        // TODO: Add statistics
-        JLabel statsLabel = new JLabel("Sveukupno životinja u sistemu");
+        JLabel statsLabel = new JLabel("Sveukupno životinja u sistemu: " + ZivotinjaService.getInstance().countZivotinja());
         statsLabel.setFont(UITheme.SMALL_FONT);
         statsLabel.setForeground(Color.WHITE.darker());
 

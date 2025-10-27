@@ -5,17 +5,20 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class RadnikTransformer {
-    private static final String MBR_COLUMN = "mbrUp";
-    private static final String JMBG_COLUMN = "jmbg";
-    private static final String IME_COLUMN = "imeUp";
-    private static final String PREZIME_COLUMN = "prezUp";
-    private static final String DAT_ROD_COLUMN = "datRod";
-    private static final String GOD_ZAP_COLUMN = "godZap";
-    private static final String ZVANJE_COLUMN = "zvanje";
-    private static final String POST_BR_COLUMN = "postBr";
-    private static final String SIF_RAD_MJ_COLUMN = "sifRadMj";
+import static main.data.DbColumns.DAT_ROD_COLUMN;
+import static main.data.DbColumns.GOD_ZAP_COLUMN;
+import static main.data.DbColumns.IME_COLUMN;
+import static main.data.DbColumns.JMBG_COLUMN;
+import static main.data.DbColumns.MBR_COLUMN;
+import static main.data.DbColumns.POST_BR_COLUMN;
+import static main.data.DbColumns.PREZIME_COLUMN;
+import static main.data.DbColumns.SIF_RAD_MJ_COLUMN;
+import static main.data.DbColumns.ZVANJE_COLUMN;
 
+/**
+ * Klasa za transformaciju podataka iz ResultSet-a u Radnik objekat.
+ */
+public class RadnikTransformer {
     public static Radnik transform(ResultSet rs) throws SQLException {
         Radnik radnik = new Radnik();
         radnik.setMbrUp(rs.getLong(MBR_COLUMN));

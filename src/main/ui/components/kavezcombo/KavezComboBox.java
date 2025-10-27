@@ -6,6 +6,9 @@ import main.data.kavez.KavezService;
 import javax.swing.*;
 import java.util.List;
 
+/**
+ * ComboBox komponenta za izbor kaveza iz baze podataka.
+ */
 public class KavezComboBox extends JComboBox<Kavez> {
     private final KavezService kavezService;
 

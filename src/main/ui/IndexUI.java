@@ -2,12 +2,16 @@ package main.ui;
 
 import main.ui.kavez.KavezUI;
 import main.ui.radnici.RadniciUI;
+import main.ui.raspored.RasporedUI;
 import main.ui.theme.UITheme;
 import main.ui.zivotinje.ZivotinjeUI;
 
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Glavna pocetna stranica aplikacije sa izborom kategorija za upravljanje.
+ */
 public class IndexUI {
     private JFrame mainFrame;
 
@@ -152,6 +156,7 @@ public class IndexUI {
             case ZIVOTINJE -> "🦁";
             case KAVEZI -> "🏠";
             case RADNICI -> "👨‍💼";
+            case RASPORED -> "📅";
         };
     }
 
@@ -160,6 +165,7 @@ public class IndexUI {
             case ZIVOTINJE -> "Upravljanje životinjama";
             case KAVEZI -> "Upravljanje kavezima";
             case RADNICI -> "Upravljanje osobljem";
+            case RASPORED -> "Pregled rasporeda rada";
         };
     }
 
@@ -182,6 +188,7 @@ public class IndexUI {
                 case ZIVOTINJE -> new ZivotinjeUI().setVisible(true);
                 case KAVEZI -> new KavezUI().setVisible(true);
                 case RADNICI -> new RadniciUI().setVisible(true);
+                case RASPORED -> new RasporedUI().setVisible(true);
             }
         });
     }

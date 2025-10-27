@@ -4,14 +4,17 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class KavezTransformer {
-    private static final String BR_COLUMN = "brKav";
-    private static final String VEL_COLUMN = "velKav";
-    private static final String ZAS_COLUMN = "zasKav";
-    private static final String HRANILICA_COLUMN = "brHranilica";
-    private static final String STAN_COLUMN = "stanKav";
-    private static final String OZN_COLUMN = "oznObl";
+import static main.data.DbColumns.BR_COLUMN;
+import static main.data.DbColumns.HRANILICA_COLUMN;
+import static main.data.DbColumns.OZN_COLUMN;
+import static main.data.DbColumns.STAN_COLUMN;
+import static main.data.DbColumns.VEL_COLUMN;
+import static main.data.DbColumns.ZAS_COLUMN;
 
+/**
+ * Klasa za transformaciju podataka iz ResultSet-a u Kavez objekat.
+ */
+public class KavezTransformer {
     public static Kavez transform(ResultSet rs) throws SQLException {
         Kavez kavez = new Kavez();
         kavez.setBrKav(rs.getInt(BR_COLUMN));

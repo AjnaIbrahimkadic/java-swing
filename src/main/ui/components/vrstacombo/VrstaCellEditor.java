@@ -3,6 +3,9 @@ package main.ui.components.vrstacombo;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Cell editor za JTable koji koristi {@link VrstaComboBox} za uređivanje ćelija.
+ */
 public class VrstaCellEditor extends DefaultCellEditor {
     private VrstaComboBox comboBox;
 

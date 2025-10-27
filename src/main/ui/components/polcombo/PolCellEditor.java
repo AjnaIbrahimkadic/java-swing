@@ -3,6 +3,9 @@ package main.ui.components.polcombo;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Cell editor za JTable koji koristi {@link PolComboBox} za uređivanje ćelija.
+ */
 public class PolCellEditor extends DefaultCellEditor {
     private PolComboBox comboBox;
 

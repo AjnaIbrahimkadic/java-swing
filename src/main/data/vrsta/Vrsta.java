@@ -1,5 +1,8 @@
 package main.data.vrsta;
 
+/**
+ * Klasa koja predstavlja entitet Vrsta u sistemu.
+ */
 public class Vrsta {
     private Long idVrste;        // ID vrste
     private String nazivVrste;   // Naziv vrste

@@ -15,6 +15,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Klasa sadrzi svu potrebnu logiku za tabelu zivotinja. Isto tako, sadrzi i logiku za brisanje zivotinja.
+ */
 public class ZivotinjeTableModel extends AbstractTableModel implements TableModelListener {
     private static final List<String> COLUMNS = List.of("Ime", "Pol",
             "Godina dolaska",

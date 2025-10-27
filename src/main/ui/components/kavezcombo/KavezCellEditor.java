@@ -3,6 +3,9 @@ package main.ui.components.kavezcombo;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Cell editor za JTable koji koristi {@link KavezComboBox} za uređivanje ćelija.
+ */
 public class KavezCellEditor extends DefaultCellEditor {
     private KavezComboBox comboBox;
 

@@ -6,6 +6,9 @@ import main.data.oblast.OblastService;
 import javax.swing.*;
 import java.util.List;
 
+/**
+ * ComboBox komponenta za izbor oblasti iz baze podataka.
+ */
 public class OblastComboBox extends JComboBox<Oblast> {
     private final OblastService oblastService;
 

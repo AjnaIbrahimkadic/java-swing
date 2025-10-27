@@ -5,6 +5,10 @@ import main.data.db.DbService;
 import java.sql.PreparedStatement;
 import java.util.List;
 
+/**
+ * Servisna klasa za upravljanje kavezima u bazi podataka.
+ * Sadrzi sve potrebne query-e za CRUD operacije.
+ */
 public class KavezService {
     public static final KavezService INSTANCE = new KavezService();
     private static final String SELECT_KAVEZ = "SELECT * FROM Kavez";

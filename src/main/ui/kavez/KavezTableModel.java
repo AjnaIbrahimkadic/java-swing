@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Klasa sadrzi svu potrebnu logiku za tabelu kaveza. Isto tako, sadrzi i logiku za brisanje kaveza.
+ */
 public class KavezTableModel extends AbstractTableModel implements TableModelListener {
     private static final List<String> COLUMNS = List.of(
             "Velicina kaveza",

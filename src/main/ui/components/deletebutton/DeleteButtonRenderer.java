@@ -4,6 +4,9 @@ import javax.swing.*;
 import javax.swing.table.TableCellRenderer;
 import java.awt.*;
 
+/**
+ * Renderer za JTable koji prikazuje dugme za brisanje.
+ */
 public class DeleteButtonRenderer extends JButton implements TableCellRenderer {
 
     public DeleteButtonRenderer() {

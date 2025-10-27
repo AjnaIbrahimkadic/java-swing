@@ -1,5 +1,8 @@
 package main.data.oblast;
 
+/**
+ * Klasa koja predstavlja oblast sa svim njenim atributima.
+ */
 public class Oblast {
     private String oznObl;      // Oznaka oblasti
     private String lokObl;      // Lokacija oblasti

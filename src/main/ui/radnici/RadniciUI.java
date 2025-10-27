@@ -15,6 +15,10 @@ import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * Glavna UI klasa za upravljanje radnicima. Omogucava pregled, dodavanje i brisanje radnika.
+ * UI sadrzi tabelu sa svim radnicima i dugme za dodavanje novog radnika.
+ */
 public class RadniciUI extends JFrame {
 
     public RadniciUI() throws HeadlessException {
@@ -189,8 +193,8 @@ public class RadniciUI extends JFrame {
         gbc.insets = new Insets(UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING);
         gbc.anchor = GridBagConstraints.WEST;
 
-        String[] labels = { "JMBG:", "Ime:", "Prezime:", "Datum rođenja:", "Godina zaposlenja:", "Zvanje:", "Poštanski broj:", "Šifra radnog mesta:"};
-        Component[] components = { jbmgField, imeUpField, prezUpField, datRodField, godZapField, zvanjeField, postBrField, sifRadMjField};
+        String[] labels = {"JMBG:", "Ime:", "Prezime:", "Datum rođenja:", "Godina zaposlenja:", "Zvanje:", "Poštanski broj:", "Šifra radnog mesta:"};
+        Component[] components = {jbmgField, imeUpField, prezUpField, datRodField, godZapField, zvanjeField, postBrField, sifRadMjField};
 
         for (int i = 0; i < labels.length; i++) {
             gbc.gridx = 0;

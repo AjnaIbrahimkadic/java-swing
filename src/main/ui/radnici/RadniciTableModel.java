@@ -12,14 +12,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-
+/**
+ * Klasa sadrzi svu potrebnu logiku za tabelu radnika. Isto tako, sadrzi i logiku za brisanje radnika.
+ */
 public class RadniciTableModel extends AbstractTableModel implements TableModelListener {
 
     private static final List<String> COLUMNS = List.of("Ime", "Prezime", "Godina zaposlenja", "Zvanje", "Izbrisi");
-    // DONE: Dodati kolone radnika, tj. imena kolona, zadnja je uvijek brisanje i ostaje kao i ovdje
 
-
-    // DONE: Dodati odgovarajuce gettere za svaku kolonu
     private static final Map<String, Function<Radnik, Object>> DATA_GETTERS = Map.of(
 
             COLUMNS.getFirst(), Radnik::getImeUp,

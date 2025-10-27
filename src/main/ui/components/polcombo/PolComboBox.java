@@ -3,6 +3,9 @@ package main.ui.components.polcombo;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * ComboBox za izbor pola (muški/ženski) sa prilagođenim prikazom.
+ */
 public class PolComboBox extends JComboBox<String> {
 
     private static final String MUSKI = "M";

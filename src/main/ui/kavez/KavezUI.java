@@ -13,6 +13,10 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
 import java.awt.*;
 
+/**
+ * Glavna UI klasa za prikaz i upravljanje kavezima. Omogucava pregled, dodavanje i brisanje kaveza.
+ * UI sadrzi tabelu sa svim kavezima i dugme za dodavanje novog kaveza.
+ */
 public class KavezUI extends JFrame {
 
     public KavezUI() throws HeadlessException {

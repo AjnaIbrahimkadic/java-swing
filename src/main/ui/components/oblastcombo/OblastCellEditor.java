@@ -3,6 +3,9 @@ package main.ui.components.oblastcombo;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Cell editor za JTable koji koristi {@link OblastComboBox} za uređivanje ćelija.
+ */
 public class OblastCellEditor extends DefaultCellEditor {
     private OblastComboBox comboBox;
 

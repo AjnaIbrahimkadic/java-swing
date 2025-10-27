@@ -4,23 +4,26 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class ZivotinjaTransformer {
+import static main.data.DbColumns.BR_KART_COLUMN;
+import static main.data.DbColumns.BR_KAV_COLUMN;
+import static main.data.DbColumns.DAT_VAK_COLUMN;
+import static main.data.DbColumns.G_DOL_COLUMN;
+import static main.data.DbColumns.G_ROD_COLUMN;
+import static main.data.DbColumns.ID_VRSTE_COLUMN;
+import static main.data.DbColumns.IME_ZIV_COLUMN;
+import static main.data.DbColumns.MAS_COLUMN;
+import static main.data.DbColumns.MBR_ZIV_COLUMN;
+import static main.data.DbColumns.POL_COLUMN;
 
-    private static final String MBR_COLUMN = "mbrZiv";
-    private static final String IME_COLUMN = "imeZiv";
-    private static final String G_ROD_COLUMN = "gRod";
-    private static final String G_DOL_COLUMN = "gDol";
-    private static final String POL_COLUMN = "pol";
-    private static final String MAS_COLUMN = "masZiv";
-    private static final String BR_KART_COLUMN = "brKart";
-    private static final String DAT_VAK_COLUMN = "datVak";
-    private static final String ID_VRSTE_COLUMN = "idVrste";
-    private static final String BR_KAV_COLUMN = "brKav";
+/**
+ * Klasa za transformaciju podataka iz ResultSet-a u Zivotinja objekat i obrnuto.
+ */
+public class ZivotinjaTransformer {
 
     public static Zivotinja transform(ResultSet rs) throws SQLException {
         Zivotinja zivotinja = new Zivotinja();
-        zivotinja.setMbr(rs.getLong(MBR_COLUMN));
-        zivotinja.setIme(rs.getString(IME_COLUMN));
+        zivotinja.setMbr(rs.getLong(MBR_ZIV_COLUMN));
+        zivotinja.setIme(rs.getString(IME_ZIV_COLUMN));
         zivotinja.setgRod(rs.getInt(G_ROD_COLUMN));
         zivotinja.setgDol(rs.getInt(G_DOL_COLUMN));
         zivotinja.setPol(rs.getString(POL_COLUMN));

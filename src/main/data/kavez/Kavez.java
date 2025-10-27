@@ -1,5 +1,8 @@
 package main.data.kavez;
 
+/**
+ * Klasa koja predstavlja kavez sa svim njegovim atributima.
+ */
 public class Kavez {
     private Integer brKav;
     private Long velKav;
