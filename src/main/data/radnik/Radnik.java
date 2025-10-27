@@ -17,7 +17,8 @@ public class Radnik {
     public Radnik() {
     }
 
-    public Radnik(Long jmbg, String imeUp, String prezUp, Date datRod, Integer godZap, String zvanje, Long postBr, Integer sifRadMj) {
+    public Radnik(Long jmbg, String imeUp, String prezUp, Date datRod, Integer godZap, String zvanje, Long postBr, Integer sifRadMj ) {
+
         this.jmbg = jmbg;
         this.imeUp = imeUp;
         this.prezUp = prezUp;
@@ -25,7 +26,7 @@ public class Radnik {
         this.godZap = godZap;
         this.zvanje = zvanje;
         this.postBr = postBr;
-        this.sifRadMj = sifRadMj;
+       this.sifRadMj = sifRadMj;
     }
 
     public Long getMbrUp() {
@@ -92,11 +93,11 @@ public class Radnik {
         this.postBr = postBr;
     }
 
-    public Integer getSifRadMj() {
+   public Integer getSifRadMj() {
         return sifRadMj;
     }
 
-    public void setSifRadMj(Integer sifRadMj) {
+   public void setSifRadMj(Integer sifRadMj) {
         this.sifRadMj = sifRadMj;
     }
 }

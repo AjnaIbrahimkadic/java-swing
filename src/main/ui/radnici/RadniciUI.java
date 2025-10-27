@@ -10,7 +10,10 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
+import javax.swing.text.DateFormatter;
 import java.awt.*;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class RadniciUI extends JFrame {
 
@@ -160,7 +163,8 @@ public class RadniciUI extends JFrame {
         JTextField jbmgField = new JTextField();
         JTextField imeUpField = new JTextField();
         JTextField prezUpField = new JTextField();
-        JTextField datRodField = new JTextField();
+        JFormattedTextField datRodField = new JFormattedTextField(new DateFormatter(new SimpleDateFormat("dd.MM.yyyy")));
+        datRodField.setValue(new Date());
         JTextField godZapField = new JTextField();
         JTextField zvanjeField = new JTextField();
         JTextField postBrField = new JTextField();
@@ -185,8 +189,8 @@ public class RadniciUI extends JFrame {
         gbc.insets = new Insets(UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING);
         gbc.anchor = GridBagConstraints.WEST;
 
-        String[] labels = {"Matični broj:", "JMBG:", "Ime:", "Prezime:", "Datum rođenja:", "Godina zaposlenja:", "Zvanje:", "Poštanski broj:", "Šifra radnog mesta:"};
-        Component[] components = {mbrUpField, jbmgField, imeUpField, prezUpField, datRodField, godZapField, zvanjeField, postBrField, sifRadMjField};
+        String[] labels = { "JMBG:", "Ime:", "Prezime:", "Datum rođenja:", "Godina zaposlenja:", "Zvanje:", "Poštanski broj:", "Šifra radnog mesta:"};
+        Component[] components = { jbmgField, imeUpField, prezUpField, datRodField, godZapField, zvanjeField, postBrField, sifRadMjField};
 
         for (int i = 0; i < labels.length; i++) {
             gbc.gridx = 0;
@@ -217,18 +221,17 @@ public class RadniciUI extends JFrame {
 
         saveButton.addActionListener(e -> {
             try {
-                // TODO: izbrisat mbr jer je primary, poslati ostale u konstruktoru
-                Long mbrUp = Long.parseLong(mbrUpField.getText());
-                String jbmg = jbmgField.getText();
+                // DONE: izbrisat mbr jer je primary, poslati ostale u konstruktoru
+
+                Long jbmg = Long.parseLong(jbmgField.getText());
                 String imeUp = imeUpField.getText();
                 String prezUp = prezUpField.getText();
-                String datRod = datRodField.getText();
+                Date datRod = (Date) datRodField.getValue();
                 Integer godZap = Integer.parseInt(godZapField.getText());
                 String zvanje = zvanjeField.getText();
-                String postBr = postBrField.getText();
-                String sifRadMj = sifRadMjField.getText();
-
-                Radnik novi = new Radnik();
+                Long postBr = Long.parseLong(postBrField.getText());
+                Integer sifRadMj = Integer.parseInt(sifRadMjField.getText());
+                Radnik novi = new Radnik(jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj);
 
                 // Get table model and add row
                 RadniciTableModel tableModel = (RadniciTableModel) ((JTable) ((JScrollPane) ((JPanel) ((JPanel) getContentPane().getComponent(1)).getComponent(0)).getComponent(0)).getViewport().getView()).getModel();

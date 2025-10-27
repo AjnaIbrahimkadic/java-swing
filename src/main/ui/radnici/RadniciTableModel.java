@@ -68,7 +68,7 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
 
     @Override
     public Class<?> getColumnClass(int columnIndex) {
-        // TODO: Vratiti odgovarajuci tip podataka za svaku kolonu
+        // DONE: Vratiti odgovarajuci tip podataka za svaku kolonu
         if (columnIndex == 2) {
             return Integer.class;
         }
@@ -107,7 +107,7 @@ public class RadniciTableModel extends AbstractTableModel implements TableModelL
         Radnik radnik = data.get(rowIndex);
         String columnName = COLUMNS.get(columnIndex);
         switch (columnName) {
-            // TODO: Dodati odgovarajuce settere za svaku kolonu u zavisnosti od imena kolone - pratiti getter s pocetka
+            // DONE: Dodati odgovarajuce settere za svaku kolonu u zavisnosti od imena kolone - pratiti getter s pocetka
             case "Ime" -> radnik.setImeUp((String) aValue);
             case "Prezime" -> radnik.setPrezUp((String) aValue);
             case "Godina zaposlenja" -> radnik.setGodZap((Integer) aValue);
