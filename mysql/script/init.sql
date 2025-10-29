@@ -95,8 +95,8 @@ CREATE TABLE Radnik
     sifRadMj bigint
 );
 
-DROP TABLE IF EXISTS RadnoMjesto;
-CREATE TABLE RadnoMjesto
+DROP TABLE IF EXISTS RadMjesto;
+CREATE TABLE RadMjesto
 (
     sifRadMj   bigint primary key auto_increment,
     nazivRadMj varchar(255),
@@ -146,7 +146,7 @@ ALTER TABLE ProstorPredstave
 ALTER TABLE Radnik
     ADD FOREIGN KEY (postBr) REFERENCES Mjesto (postBr);
 ALTER TABLE Radnik
-    ADD FOREIGN KEY (sifRadMj) REFERENCES RadnoMjesto (sifRadMj);
+    ADD FOREIGN KEY (sifRadMj) REFERENCES RadMjesto (sifRadMj);
 
 
 -- punjenje podataka
@@ -209,15 +209,15 @@ VALUES (14, 21, 44, 1, 1);
 INSERT INTO Izvedba (idPred, oznProst, idIzvedbe, brojZiv, brojUposl)
 VALUES (15, 24, 45, 2, 2);
 
-INSERT INTO RadnoMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
+INSERT INTO RadMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
 VALUES (111, 'Ljekar', 'veterinar', 5);
-INSERT INTO RadnoMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
+INSERT INTO RadMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
 VALUES (112, 'Dreser', 'veterinar', 10);
-INSERT INTO RadnoMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
+INSERT INTO RadMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
 VALUES (113, 'Pomoćni poslovi', 'građevinar', 5);
-INSERT INTO RadnoMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
+INSERT INTO RadMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
 VALUES (114, 'Turistički vodič', 'Vodič', 15);
-INSERT INTO RadnoMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
+INSERT INTO RadMjesto (sifRadMj, nazivRadMj, zanimanje, brojIzv)
 VALUES (115, 'Održavanje čistoće', 'sss', 10);
 
 INSERT INTO Mjesto (postBr, grad, kanton, drzava)

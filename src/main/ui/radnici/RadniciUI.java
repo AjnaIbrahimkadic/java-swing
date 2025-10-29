@@ -5,6 +5,7 @@ import main.ui.EntryPoints;
 import main.ui.components.deletebutton.DeleteButtonEditor;
 import main.ui.components.deletebutton.DeleteButtonRenderer;
 import main.ui.theme.UITheme;
+import  main.ui.components.radmjestocombo.RadMjestoComboBox;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableColumnModel;
@@ -172,7 +173,7 @@ public class RadniciUI extends JFrame {
         JTextField godZapField = new JTextField();
         JTextField zvanjeField = new JTextField();
         JTextField postBrField = new JTextField();
-        JTextField sifRadMjField = new JTextField();
+        RadMjestoComboBox sifRadMjField = new RadMjestoComboBox();
 
         // Style fields
         Component[] fields = {mbrUpField, jbmgField, imeUpField, prezUpField, datRodField, godZapField, zvanjeField, postBrField, sifRadMjField};
@@ -234,7 +235,7 @@ public class RadniciUI extends JFrame {
                 Integer godZap = Integer.parseInt(godZapField.getText());
                 String zvanje = zvanjeField.getText();
                 Long postBr = Long.parseLong(postBrField.getText());
-                Integer sifRadMj = Integer.parseInt(sifRadMjField.getText());
+                Integer sifRadMj = sifRadMjField.getSelectedSifRadMj();
                 Radnik novi = new Radnik(jbmg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj);
 
                 // Get table model and add row
