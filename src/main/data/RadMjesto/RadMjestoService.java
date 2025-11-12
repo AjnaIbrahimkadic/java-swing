@@ -1,8 +1,6 @@
 package main.data.RadMjesto;
 
 import main.data.db.DbService;
-import main.data.RadMjesto.RadMjesto;
-import main.data.RadMjesto.RadMjestoTransformer;
 
 import java.util.List;
 

@@ -1,9 +1,9 @@
 package main.ui.components.radmjestocombo;
 
 
-
 import main.data.RadMjesto.RadMjesto;
 import main.data.RadMjesto.RadMjestoService;
+
 import javax.swing.*;
 import java.util.List;
 
@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * ComboBox komponenta za izbor vrste iz baze podataka.
  */
-public class RadMjestoComboBox extends JComboBox<RadMjesto>{
+public class RadMjestoComboBox extends JComboBox<RadMjesto> {
     private final RadMjestoService radMjestoService;
 
     public RadMjestoComboBox() {

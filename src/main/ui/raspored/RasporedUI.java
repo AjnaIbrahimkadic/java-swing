@@ -8,6 +8,7 @@ import main.data.vrsta.Vrsta;
 import main.ui.EntryPoints;
 import main.ui.components.deletebutton.DeleteButtonEditor;
 import main.ui.components.deletebutton.DeleteButtonRenderer;
+import main.ui.components.search.SearchPanel;
 import main.ui.components.vrstacombo.VrstaComboBox;
 import main.ui.theme.UITheme;
 
@@ -133,6 +134,10 @@ public class RasporedUI extends JFrame {
         // Add row sorter
         TableRowSorter<RasporedTableModel> sorter = new TableRowSorter<>(tableModel);
         rasporedTable.setRowSorter(sorter);
+
+        // Add search panel
+        SearchPanel searchPanel = new SearchPanel(rasporedTable, sorter);
+        tablePanel.add(searchPanel, BorderLayout.NORTH);
 
         // Add row selection listener
         rasporedTable.getSelectionModel().addListSelectionListener(e -> {

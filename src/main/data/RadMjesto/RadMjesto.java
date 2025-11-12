@@ -1,7 +1,5 @@
 package main.data.RadMjesto;
 
-import main.data.vrsta.Vrsta;
-
 public class RadMjesto {
     private Integer sifRadMj; //šifra radnog mjesta
     private String nazivRadMj; //naziv radnog mjesta
@@ -13,24 +11,44 @@ public class RadMjesto {
 
     }
 
-    public RadMjesto(Integer sifRadMj, String nazivRadMj, String zanimanje, Integer brojIzv){
-       this.sifRadMj=sifRadMj;
-       this.nazivRadMj=nazivRadMj;
-       this.zanimanje=zanimanje;
-       this.brojIzv=brojIzv;
+    public RadMjesto(Integer sifRadMj, String nazivRadMj, String zanimanje, Integer brojIzv) {
+        this.sifRadMj = sifRadMj;
+        this.nazivRadMj = nazivRadMj;
+        this.zanimanje = zanimanje;
+        this.brojIzv = brojIzv;
     }
 
-    public Integer getSifRadMj(){return sifRadMj;}
-    public void setSifRadMj(Integer sifRadMj){this.sifRadMj=sifRadMj;}
+    public Integer getSifRadMj() {
+        return sifRadMj;
+    }
 
-    public String getNazivRadMj (){return  nazivRadMj;}
-    public void setNazivRadMj(String nazivRadMj){this.nazivRadMj=nazivRadMj;}
+    public void setSifRadMj(Integer sifRadMj) {
+        this.sifRadMj = sifRadMj;
+    }
 
-    public String getZanimanje (){return zanimanje;}
-    public void setZanimanje(String zanimanje){this.zanimanje=zanimanje;}
+    public String getNazivRadMj() {
+        return nazivRadMj;
+    }
 
-    public Integer getbrojIzv(){return brojIzv;}
-    public void setBrojIzv(Integer brojIzv){this.brojIzv=brojIzv;}
+    public void setNazivRadMj(String nazivRadMj) {
+        this.nazivRadMj = nazivRadMj;
+    }
+
+    public String getZanimanje() {
+        return zanimanje;
+    }
+
+    public void setZanimanje(String zanimanje) {
+        this.zanimanje = zanimanje;
+    }
+
+    public Integer getbrojIzv() {
+        return brojIzv;
+    }
+
+    public void setBrojIzv(Integer brojIzv) {
+        this.brojIzv = brojIzv;
+    }
 
     @Override
     public String toString() {

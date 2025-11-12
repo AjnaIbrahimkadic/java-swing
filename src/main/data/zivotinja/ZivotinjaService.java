@@ -12,6 +12,7 @@ public class ZivotinjaService {
     public static final ZivotinjaService INSTANCE = new ZivotinjaService();
     private static final String COUNT_ZIVOTINJA = "SELECT COUNT(*) AS broj FROM Zivotinja";
     private static final String SELECT_ZIVOTINJA = "SELECT * FROM Zivotinja";
+    private static final String SEARCH_ZIVOTINJA = "SELECT * FROM Zivotinja WHERE lower(imeZiv) LIKE ? OR lower(pol) LIKE ? OR brKart LIKE ?";
     private static final String INSERT_ZIVOTINJA = "INSERT INTO Zivotinja(imeZiv, gRod, gdol, pol, masZiv,brKart,datVak,idVrste,brKav) values (?, ?, ?, ?, ?, ?, ?, ?, ?);";
     private static final String DELETE_ZIVOTINJA = "DELETE FROM Zivotinja where mbrZiv=?";
     private static final String UPDATE_ZIVOTINJA = "UPDATE Zivotinja SET imeZiv=?, gRod=?, gdol=?, pol=?, masZiv=?, brKart=?, datVak=?, idVrste=?, brKav=? WHERE mbrZiv=?;";
@@ -45,5 +46,14 @@ public class ZivotinjaService {
                 },
                 rs -> rs.getInt("broj"));
         return results.isEmpty() ? 0 : results.getFirst();
+    }
+
+    public List<Zivotinja> search(String searchTerm) {
+        String formattedSearch = "%" + searchTerm.toLowerCase() + "%";
+        return DbService.getInstance().getResults(SEARCH_ZIVOTINJA, ps -> {
+            ps.setString(1, formattedSearch);
+            ps.setString(2, formattedSearch);
+            ps.setString(3, formattedSearch);
+        }, ZivotinjaTransformer::transform);
     }
 }

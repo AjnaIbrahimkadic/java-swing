@@ -7,6 +7,7 @@ import main.ui.components.deletebutton.DeleteButtonEditor;
 import main.ui.components.deletebutton.DeleteButtonRenderer;
 import main.ui.components.kavezcombo.KavezComboBox;
 import main.ui.components.polcombo.PolComboBox;
+import main.ui.components.search.SearchPanel;
 import main.ui.components.vrstacombo.VrstaComboBox;
 import main.ui.theme.UITheme;
 
@@ -118,6 +119,10 @@ public class ZivotinjeUI extends JFrame {
 
         TableRowSorter<ZivotinjeTableModel> sorter = new TableRowSorter<>(tableModel);
         table.setRowSorter(sorter);
+
+        // Add search panel
+        SearchPanel searchPanel = new SearchPanel(table, sorter);
+        tableCard.add(searchPanel, BorderLayout.NORTH);
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(BorderFactory.createEmptyBorder());

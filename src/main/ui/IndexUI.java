@@ -1,5 +1,9 @@
 package main.ui;
 
+import main.data.radnik.Radnik;
+import main.data.radnik.RadnikService;
+import main.data.zivotinja.Zivotinja;
+import main.data.zivotinja.ZivotinjaService;
 import main.ui.kavez.KavezUI;
 import main.ui.radnici.RadniciUI;
 import main.ui.raspored.RasporedUI;
@@ -8,6 +12,7 @@ import main.ui.zivotinje.ZivotinjeUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 /**
  * Glavna pocetna stranica aplikacije sa izborom kategorija za upravljanje.
@@ -73,6 +78,9 @@ public class IndexUI {
         contentPanel.setBackground(UITheme.BACKGROUND_COLOR);
         contentPanel.setBorder(BorderFactory.createEmptyBorder(UITheme.LARGE_PADDING, UITheme.LARGE_PADDING, UITheme.LARGE_PADDING, UITheme.LARGE_PADDING));
 
+        // Quick search panel
+        JPanel searchPanel = createQuickSearchPanel();
+
         JLabel instructionLabel = UITheme.createSubtitleLabel("Izaberite kategoriju za upravljanje:");
         instructionLabel.setHorizontalAlignment(SwingConstants.CENTER);
         instructionLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, UITheme.LARGE_PADDING, 0));
@@ -86,10 +94,131 @@ public class IndexUI {
             cardsPanel.add(card);
         }
 
-        contentPanel.add(instructionLabel, BorderLayout.NORTH);
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setOpaque(false);
+        topPanel.add(searchPanel, BorderLayout.NORTH);
+        topPanel.add(instructionLabel, BorderLayout.SOUTH);
+
+        contentPanel.add(topPanel, BorderLayout.NORTH);
         contentPanel.add(cardsPanel, BorderLayout.CENTER);
 
         return contentPanel;
+    }
+
+    private JPanel createQuickSearchPanel() {
+        JPanel searchPanel = UITheme.createCard();
+        searchPanel.setLayout(new BorderLayout());
+        searchPanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UITheme.PRIMARY_COLOR, 2),
+                BorderFactory.createEmptyBorder(UITheme.PADDING, UITheme.PADDING, UITheme.PADDING, UITheme.PADDING)
+        ));
+
+        // Title
+        JLabel titleLabel = new JLabel("🔍 Brza pretraga", SwingConstants.LEFT);
+        titleLabel.setFont(UITheme.SUBTITLE_FONT);
+        titleLabel.setForeground(UITheme.TEXT_COLOR);
+
+        // Search input area
+        JPanel inputPanel = new JPanel(new BorderLayout(UITheme.PADDING, 0));
+        inputPanel.setOpaque(false);
+        inputPanel.setBorder(BorderFactory.createEmptyBorder(UITheme.PADDING, 0, 0, 0));
+
+        // Search field
+        JTextField searchField = new JTextField();
+        searchField.setFont(UITheme.BODY_FONT);
+        searchField.setPreferredSize(new Dimension(400, 35));
+        searchField.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UITheme.BORDER_COLOR, 1),
+                BorderFactory.createEmptyBorder(UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING, UITheme.SMALL_PADDING)
+        ));
+
+        // Search type combo
+        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"Životinja", "Radnik"});
+        typeCombo.setFont(UITheme.BODY_FONT);
+        typeCombo.setPreferredSize(new Dimension(150, 35));
+
+        // Search button
+        JButton searchButton = UITheme.createSuccessButton("🔍 Pretrazi");
+        searchButton.setPreferredSize(new Dimension(140, 35));
+
+        // Results panel
+        JTextArea resultsArea = new JTextArea();
+        resultsArea.setEditable(false);
+        resultsArea.setFont(UITheme.BODY_FONT);
+        resultsArea.setLineWrap(true);
+        resultsArea.setWrapStyleWord(true);
+        resultsArea.setBackground(Color.WHITE);
+        resultsArea.setBorder(BorderFactory.createLineBorder(UITheme.BORDER_COLOR, 1));
+
+        JScrollPane resultsScroll = new JScrollPane(resultsArea);
+        resultsScroll.setPreferredSize(new Dimension(0, 100));
+
+        // Search action
+        searchButton.addActionListener(e -> {
+            String searchText = searchField.getText().trim();
+            String type = (String) typeCombo.getSelectedItem();
+
+            if (searchText.isEmpty()) {
+                resultsArea.setText("Unesite tekst za pretragu");
+                return;
+            }
+
+            StringBuilder results = new StringBuilder();
+
+            if ("Životinja".equals(type)) {
+                List<Zivotinja> matching = ZivotinjaService.getInstance().search(searchText);
+
+                if (matching.isEmpty()) {
+                    results.append("Nema pronađenih životinja sa terminom: ").append(searchText);
+                } else {
+                    results.append("Pronađeno ").append(matching.size()).append(" životinja(a):\n\n");
+                    for (Zivotinja z : matching) {
+                        results.append("• ").append(z.getIme())
+                                .append(" (ID: ").append(z.getMbr()).append(")")
+                                .append(" - Vrsta: ").append(z.getIdVrste())
+                                .append(" - Kavez: ").append(z.getBrKav())
+                                .append(" - Pol: ").append(z.getPol())
+                                .append(" - Br. Kart.: ").append(z.getBrKart())
+                                .append("\n");
+                    }
+                }
+            } else {
+                List<Radnik> matching = RadnikService.getInstance().search(searchText);
+
+                if (matching.isEmpty()) {
+                    results.append("Nema pronađenih radnika sa terminom: ").append(searchText);
+                } else {
+                    results.append("Pronađeno ").append(matching.size()).append(" radnika/radnice:\n\n");
+                    for (Radnik r : matching) {
+                        results.append("• ").append(r.getImeUp()).append(" ").append(r.getPrezUp())
+                                .append(" (ID: ").append(r.getMbrUp()).append(")")
+                                .append(" - JMBG: ").append(r.getJmbg())
+                                .append(" - Zvanje: ").append(r.getZvanje())
+                                .append("\n");
+                    }
+                }
+            }
+
+            resultsArea.setText(results.toString());
+        });
+
+        // Search on Enter key
+        searchField.addActionListener(e -> searchButton.doClick());
+
+        inputPanel.add(new JLabel("Pretraga:"), BorderLayout.WEST);
+        inputPanel.add(searchField, BorderLayout.CENTER);
+        inputPanel.add(typeCombo, BorderLayout.EAST);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        buttonPanel.setOpaque(false);
+        buttonPanel.add(searchButton);
+        inputPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        searchPanel.add(titleLabel, BorderLayout.NORTH);
+        searchPanel.add(inputPanel, BorderLayout.CENTER);
+        searchPanel.add(resultsScroll, BorderLayout.SOUTH);
+
+        return searchPanel;
     }
 
     private JPanel createMenuCard(EntryPoints entry) {

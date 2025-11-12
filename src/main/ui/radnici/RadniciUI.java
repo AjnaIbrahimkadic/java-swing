@@ -4,8 +4,9 @@ import main.data.radnik.Radnik;
 import main.ui.EntryPoints;
 import main.ui.components.deletebutton.DeleteButtonEditor;
 import main.ui.components.deletebutton.DeleteButtonRenderer;
+import main.ui.components.radmjestocombo.RadMjestoComboBox;
+import main.ui.components.search.SearchPanel;
 import main.ui.theme.UITheme;
-import  main.ui.components.radmjestocombo.RadMjestoComboBox;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableColumnModel;
@@ -95,6 +96,10 @@ public class RadniciUI extends JFrame {
 
         TableRowSorter<RadniciTableModel> sorter = new TableRowSorter<>(tableModel);
         table.setRowSorter(sorter);
+
+        // Add search panel
+        SearchPanel searchPanel = new SearchPanel(table, sorter);
+        tableCard.add(searchPanel, BorderLayout.NORTH);
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(BorderFactory.createEmptyBorder());

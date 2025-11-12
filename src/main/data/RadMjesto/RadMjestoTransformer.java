@@ -1,7 +1,5 @@
 package main.data.RadMjesto;
 
-import main.data.vrsta.Vrsta;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 

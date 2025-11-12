@@ -12,6 +12,7 @@ import java.util.List;
 public class RadnikService {
     public static final RadnikService INSTANCE = new RadnikService();
     private static final String SELECT_RADNIK = "SELECT * FROM Radnik";
+    private static final String SEARCH_RADNIK = "SELECT * FROM Radnik WHERE lower(imeUp) LIKE ? OR lower(prezUp) LIKE ? OR jmbg LIKE ?";
     private static final String INSERT_RADNIK = "INSERT INTO Radnik( jmbg, imeUp, prezUp, datRod, godZap, zvanje, postBr, sifRadMj) values ( ?, ?, ?, ?, ?, ?, ?, ?);";
     private static final String DELETE_RADNIK = "DELETE FROM Radnik where mbrUp=?";
     private static final String UPDATE_RADNIK = "UPDATE Radnik SET jmbg=?, imeUp=?, prezUp=?, datRod=?, godZap=?, zvanje=?, postBr=?, sifRadMj=? WHERE mbrUp=?;";
@@ -39,4 +40,12 @@ public class RadnikService {
         }, RadnikTransformer::transform);
     }
 
+    public List<Radnik> search(String searchTerm) {
+        String formattedSearch = "%" + searchTerm.toLowerCase() + "%";
+        return DbService.getInstance().getResults(SEARCH_RADNIK, ps -> {
+            ps.setString(1, formattedSearch);
+            ps.setString(2, formattedSearch);
+            ps.setString(3, formattedSearch);
+        }, RadnikTransformer::transform);
+    }
 }
